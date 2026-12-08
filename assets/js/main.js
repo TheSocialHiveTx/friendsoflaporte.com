@@ -367,4 +367,35 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 })();
 
 
+/* ────────────────────────────────────────────
+   SNOWFALL EFFECT — December only
+──────────────────────────────────────────── */
+(function initSnowfall() {
+  const now = new Date();
+  if (now.getMonth() !== 11) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const createSnowflake = () => {
+    if (document.querySelectorAll('.holiday-snow').length >= 28) return;
+
+    const flake = document.createElement('span');
+    flake.className = 'holiday-snow';
+    const size = 5 + Math.random() * 7;
+    flake.style.width = `${size}px`;
+    flake.style.height = `${size}px`;
+    flake.style.left = `${Math.random() * 100}vw`;
+    flake.style.opacity = `${0.72 + Math.random() * 0.28}`;
+    flake.style.setProperty('--snow-drift', `${-40 + Math.random() * 80}px`);
+    flake.style.animationDuration = `${7 + Math.random() * 7}s`;
+    flake.addEventListener('animationend', () => flake.remove(), { once: true });
+    document.body.appendChild(flake);
+  };
+
+  for (let i = 0; i < 18; i++) {
+    window.setTimeout(createSnowflake, i * 180);
+  }
+  window.setInterval(createSnowflake, 650);
+})();
+
+
 

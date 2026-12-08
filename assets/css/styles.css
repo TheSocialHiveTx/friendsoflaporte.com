@@ -228,6 +228,29 @@ button, input, select, textarea { font-family: inherit; }
 }
 .site-nav.scrolled { box-shadow: var(--shadow-md); }
 
+/* ── Optional snowfall decoration ── */
+.holiday-snow {
+  position: fixed;
+  z-index: 999;
+  top: -20px;
+  left: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid rgba(22,101,52,.12);
+  box-shadow: 0 2px 5px rgba(15,25,35,.16);
+  pointer-events: none;
+  animation: gentle-snowfall linear forwards;
+}
+
+@keyframes gentle-snowfall {
+  0% { transform: translate3d(0, -20px, 0) rotate(0deg); }
+  100% { transform: translate3d(var(--snow-drift, 18px), 105vh, 0) rotate(180deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-snow { display: none; }
+}
+
 .nav-inner {
   display: flex;
   align-items: center;
@@ -1892,4 +1915,70 @@ textarea.form-control { resize: vertical; min-height: 110px; }
   line-height: 1.6;
   color: var(--clr-text);
   margin-bottom: 2rem;
+}
+
+/* ============================================================
+   LIGHT THEME (for testing purposes)
+   ============================================================ */
+body.light-theme {
+  --clr-primary: #007bff;
+  --clr-primary-dark: #0056b3;
+  --clr-primary-light: #e1f5fe;
+  --clr-accent: #ff4081;
+  --clr-accent-dark: #c60055;
+  --clr-accent-light: #f8bbd0;
+  --clr-dark: #121212;
+  --clr-text: #333;
+  --clr-muted: #777;
+  --clr-border: #ddd;
+  --clr-bg: #f4f4f4;
+  --clr-white: #ffffff;
+}
+
+/* Temporary debug styles for light theme */
+body.light-theme {
+  background: var(--clr-bg);
+  color: var(--clr-text);
+}
+body.light-theme a {
+  color: var(--clr-primary);
+}
+body.light-theme .btn {
+  background: var(--clr-primary);
+  color: var(--clr-white);
+}
+body.light-theme .btn:hover {
+  background: var(--clr-primary-dark);
+}
+body.light-theme .site-footer {
+  background: var(--clr-dark);
+  color: rgba(255,255,255,.70);
+}
+body.light-theme .site-nav {
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--clr-border);
+}
+body.light-theme .nav-links a {
+  color: var(--clr-text);
+}
+body.light-theme .nav-links a:hover {
+  color: var(--clr-primary);
+}
+body.light-theme .hero {
+  background: var(--clr-primary);
+  color: var(--clr-white);
+}
+body.light-theme .section {
+  background: var(--clr-white);
+  color: var(--clr-dark);
+}
+body.light-theme .card {
+  background: var(--clr-white);
+  color: var(--clr-dark);
+}
+body.light-theme .footer-col ul a {
+  color: rgba(0,0,0,.65);
+}
+body.light-theme .footer-col ul a:hover {
+  color: var(--clr-primary);
 }
