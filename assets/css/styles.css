@@ -1982,3 +1982,34 @@ body.light-theme .footer-col ul a {
 body.light-theme .footer-col ul a:hover {
   color: var(--clr-primary);
 }
+
+/* ── Holiday closure announcement ── */
+.holiday-announcement {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 998;
+  background: linear-gradient(90deg, #166534, #b91c1c 48%, #166534);
+  border-bottom: 2px solid #facc15;
+  box-shadow: 0 3px 12px rgba(15, 25, 35, .14);
+  color: #ffffff;
+  text-align: center;
+  font-size: .92rem;
+  line-height: 1.5;
+  padding: .65rem 1.25rem;
+}
+.holiday-announcement strong {
+  color: #fff7cf;
+  margin: 0 .35rem 0 .25rem;
+}
+.holiday-announcement__hat {
+  display: inline-block;
+  margin: 0 .35rem;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18));
+}
+
+@media (max-width: 640px) {
+  .holiday-announcement {
+    font-size: .82rem;
+    padding: .55rem .85rem;
+  }
+}

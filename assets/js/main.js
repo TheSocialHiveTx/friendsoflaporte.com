@@ -398,4 +398,25 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 })();
 
 
+/* ────────────────────────────────────────────
+   HOLIDAY SHELTER CLOSURE ANNOUNCEMENT
+   Automatically appears from December 1–25
+──────────────────────────────────────────── */
+(function initHolidayAnnouncement() {
+  const today = new Date();
+  if (today.getMonth() !== 11 || today.getDate() > 25) return;
+
+  const main = document.querySelector('main');
+  if (!main || document.querySelector('.holiday-announcement')) return;
+
+  const announcement = document.createElement('aside');
+  announcement.className = 'holiday-announcement';
+  announcement.setAttribute('role', 'status');
+  announcement.setAttribute('aria-label', 'Shelter closure notice');
+  announcement.innerHTML = '<span class="holiday-announcement__hat" aria-hidden="true">🎅</span><strong>Holiday Closure:</strong> The shelter is closed December 24th and 25th.<span class="holiday-announcement__hat" aria-hidden="true">🎅</span>';
+
+  main.parentNode.insertBefore(announcement, main);
+})();
+
+
 
