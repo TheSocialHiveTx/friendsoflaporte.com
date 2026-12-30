@@ -2,5 +2,8 @@
   "dependencies": {
     "serve": "^14.2.6",
     "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "heic-convert": "^2.1.0"
   }
 }

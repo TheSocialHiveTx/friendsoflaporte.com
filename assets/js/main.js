@@ -368,54 +368,33 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 
 /* ────────────────────────────────────────────
-   SNOWFALL EFFECT — December only
+   NEW YEAR FIREWORKS — December 31 and January 1
 ──────────────────────────────────────────── */
-(function initSnowfall() {
+(function initNewYearFireworks() {
   const now = new Date();
-  if (now.getMonth() !== 11) return;
+  const isNewYear = (now.getMonth() === 11 && now.getDate() === 31) ||
+                    (now.getMonth() === 0 && now.getDate() === 1);
+  if (!isNewYear) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const createSnowflake = () => {
-    if (document.querySelectorAll('.holiday-snow').length >= 28) return;
+  const colors = ['#facc15', '#fb7185', '#60a5fa', '#a78bfa', '#34d399'];
 
-    const flake = document.createElement('span');
-    flake.className = 'holiday-snow';
-    const size = 5 + Math.random() * 7;
-    flake.style.width = `${size}px`;
-    flake.style.height = `${size}px`;
-    flake.style.left = `${Math.random() * 100}vw`;
-    flake.style.opacity = `${0.72 + Math.random() * 0.28}`;
-    flake.style.setProperty('--snow-drift', `${-40 + Math.random() * 80}px`);
-    flake.style.animationDuration = `${7 + Math.random() * 7}s`;
-    flake.addEventListener('animationend', () => flake.remove(), { once: true });
-    document.body.appendChild(flake);
+  const launchFirework = () => {
+    if (document.querySelectorAll('.new-year-firework').length >= 8) return;
+
+    const firework = document.createElement('span');
+    firework.className = 'new-year-firework';
+    firework.style.left = `${10 + Math.random() * 80}vw`;
+    firework.style.top = `${12 + Math.random() * 38}vh`;
+    firework.style.setProperty('--firework-color', colors[Math.floor(Math.random() * colors.length)]);
+    firework.addEventListener('animationend', () => firework.remove(), { once: true });
+    document.body.appendChild(firework);
   };
 
-  for (let i = 0; i < 18; i++) {
-    window.setTimeout(createSnowflake, i * 180);
+  for (let i = 0; i < 4; i++) {
+    window.setTimeout(launchFirework, i * 420);
   }
-  window.setInterval(createSnowflake, 650);
-})();
-
-
-/* ────────────────────────────────────────────
-   HOLIDAY SHELTER CLOSURE ANNOUNCEMENT
-   Automatically appears from December 1–25
-──────────────────────────────────────────── */
-(function initHolidayAnnouncement() {
-  const today = new Date();
-  if (today.getMonth() !== 11 || today.getDate() > 25) return;
-
-  const main = document.querySelector('main');
-  if (!main || document.querySelector('.holiday-announcement')) return;
-
-  const announcement = document.createElement('aside');
-  announcement.className = 'holiday-announcement';
-  announcement.setAttribute('role', 'status');
-  announcement.setAttribute('aria-label', 'Shelter closure notice');
-  announcement.innerHTML = '<span class="holiday-announcement__hat" aria-hidden="true">🎅</span><strong>Holiday Closure:</strong> The shelter is closed December 24th and 25th.<span class="holiday-announcement__hat" aria-hidden="true">🎅</span>';
-
-  main.parentNode.insertBefore(announcement, main);
+  window.setInterval(launchFirework, 1600);
 })();
 
 
